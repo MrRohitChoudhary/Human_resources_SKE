@@ -14,6 +14,8 @@ import { Route as AppRouteImport } from './routes/_app'
 import { Route as AppAttendanceRouteImport } from './routes/_app.attendance'
 import { Route as AppDashboardRouteImport } from './routes/_app.dashboard'
 import { Route as AppEmployeesRouteImport } from './routes/_app.employees'
+import { Route as AppMeRouteImport } from './routes/_app.me'
+import { Route as AppReportsRouteImport } from './routes/_app.reports'
 import { Route as AppSalaryRouteImport } from './routes/_app.salary'
 
 const IndexRoute = IndexRouteImport.update({
@@ -40,6 +42,16 @@ const AppEmployeesRoute = AppEmployeesRouteImport.update({
   path: '/employees',
   getParentRoute: () => AppRoute,
 } as any)
+const AppMeRoute = AppMeRouteImport.update({
+  id: '/me',
+  path: '/me',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppReportsRoute = AppReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppSalaryRoute = AppSalaryRouteImport.update({
   id: '/salary',
   path: '/salary',
@@ -51,6 +63,8 @@ export interface FileRoutesByFullPath {
   '/attendance': typeof AppAttendanceRoute
   '/dashboard': typeof AppDashboardRoute
   '/employees': typeof AppEmployeesRoute
+  '/me': typeof AppMeRoute
+  '/reports': typeof AppReportsRoute
   '/salary': typeof AppSalaryRoute
 }
 export interface FileRoutesByTo {
@@ -58,6 +72,8 @@ export interface FileRoutesByTo {
   '/attendance': typeof AppAttendanceRoute
   '/dashboard': typeof AppDashboardRoute
   '/employees': typeof AppEmployeesRoute
+  '/me': typeof AppMeRoute
+  '/reports': typeof AppReportsRoute
   '/salary': typeof AppSalaryRoute
 }
 export interface FileRoutesById {
@@ -67,13 +83,29 @@ export interface FileRoutesById {
   '/_app/attendance': typeof AppAttendanceRoute
   '/_app/dashboard': typeof AppDashboardRoute
   '/_app/employees': typeof AppEmployeesRoute
+  '/_app/me': typeof AppMeRoute
+  '/_app/reports': typeof AppReportsRoute
   '/_app/salary': typeof AppSalaryRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/attendance' | '/dashboard' | '/employees' | '/salary'
+  fullPaths:
+    | '/'
+    | '/attendance'
+    | '/dashboard'
+    | '/employees'
+    | '/me'
+    | '/reports'
+    | '/salary'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/attendance' | '/dashboard' | '/employees' | '/salary'
+  to:
+    | '/'
+    | '/attendance'
+    | '/dashboard'
+    | '/employees'
+    | '/me'
+    | '/reports'
+    | '/salary'
   id:
     | '__root__'
     | '/'
@@ -81,6 +113,8 @@ export interface FileRouteTypes {
     | '/_app/attendance'
     | '/_app/dashboard'
     | '/_app/employees'
+    | '/_app/me'
+    | '/_app/reports'
     | '/_app/salary'
   fileRoutesById: FileRoutesById
 }
@@ -126,6 +160,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppEmployeesRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/me': {
+      id: '/_app/me'
+      path: '/me'
+      fullPath: '/me'
+      preLoaderRoute: typeof AppMeRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/reports': {
+      id: '/_app/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof AppReportsRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/salary': {
       id: '/_app/salary'
       path: '/salary'
@@ -140,6 +188,8 @@ interface AppRouteChildren {
   AppAttendanceRoute: typeof AppAttendanceRoute
   AppDashboardRoute: typeof AppDashboardRoute
   AppEmployeesRoute: typeof AppEmployeesRoute
+  AppMeRoute: typeof AppMeRoute
+  AppReportsRoute: typeof AppReportsRoute
   AppSalaryRoute: typeof AppSalaryRoute
 }
 
@@ -147,6 +197,8 @@ const AppRouteChildren: AppRouteChildren = {
   AppAttendanceRoute: AppAttendanceRoute,
   AppDashboardRoute: AppDashboardRoute,
   AppEmployeesRoute: AppEmployeesRoute,
+  AppMeRoute: AppMeRoute,
+  AppReportsRoute: AppReportsRoute,
   AppSalaryRoute: AppSalaryRoute,
 }
 
