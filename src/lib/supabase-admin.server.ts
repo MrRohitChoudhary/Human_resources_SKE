@@ -1,7 +1,5 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
-import type { Database } from "./database.types";
-
 function shimmedFetch(key: string): typeof fetch {
   return (input, init) => {
     const headers = new Headers(init?.headers);
@@ -15,20 +13,20 @@ function shimmedFetch(key: string): typeof fetch {
 }
 
 /** Service-role client. Bypasses RLS — only use after verifying the caller. */
-export function makeAdminClient(): SupabaseClient<Database> {
+export function makeAdminClient(): SupabaseClient {
   const url = process.env["SK_SUPABASE_URL"]!;
   const key = process.env["SK_SUPABASE_SERVICE_KEY"]!;
-  return createClient<Database>(url, key, {
+  return createClient(url, key, {
     auth: { persistSession: false, autoRefreshToken: false },
     global: { fetch: shimmedFetch(key) },
   });
 }
 
 /** Publishable client used only to validate a caller's access token. */
-export function makeAuthClient(): SupabaseClient<Database> {
+export function makeAuthClient(): SupabaseClient {
   const url = process.env["SK_SUPABASE_URL"]!;
   const key = process.env["SK_SUPABASE_PUBLISHABLE_KEY"]!;
-  return createClient<Database>(url, key, {
+  return createClient(url, key, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 }
