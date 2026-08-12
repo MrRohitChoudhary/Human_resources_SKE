@@ -66,7 +66,9 @@ function LoginPage() {
       <div className="flex flex-1 items-center justify-center px-4 py-10">
         <div className="w-full max-w-md">
           <div className="mb-6 flex flex-col items-center text-center">
-            <Logo size={96} />
+            <div className="flex justify-center">
+              <Logo size={112} className="scale-[1.06]" />
+            </div>
             <h1 className="mt-4 font-display text-2xl font-semibold text-foreground">
               {BRAND.name}
             </h1>

@@ -76,6 +76,31 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   );
 }
 
+function SupabaseSetupRequired() {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+      <div className="card-elevated w-full max-w-lg p-6 text-center sm:p-8">
+        <h1 className="font-display text-2xl font-semibold text-foreground">
+          Supabase setup required
+        </h1>
+        <p className="mt-3 text-sm leading-6 text-muted-foreground">
+          This app needs local Supabase values before it can load the login and dashboard.
+          Create a .env.local file in the project root with SK_SUPABASE_URL and
+          SK_SUPABASE_PUBLISHABLE_KEY, then restart the dev server.
+        </p>
+        <div className="mt-5 rounded-lg border border-dashed border-border bg-muted/40 p-4 text-left text-sm text-muted-foreground">
+          <p className="font-medium text-foreground">Required env vars</p>
+          <ul className="mt-2 list-disc space-y-1 pl-5">
+            <li>SK_SUPABASE_URL</li>
+            <li>SK_SUPABASE_PUBLISHABLE_KEY</li>
+            <li>SK_SUPABASE_SERVICE_KEY</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   loader: () => getSupabaseConfig(),
   head: () => ({
@@ -127,6 +152,11 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const config = Route.useLoaderData();
+  const hasSupabaseConfig = Boolean(config.url && config.key);
+
+  if (!hasSupabaseConfig) {
+    return <SupabaseSetupRequired />;
+  }
 
   return (
     <QueryClientProvider client={queryClient}>
